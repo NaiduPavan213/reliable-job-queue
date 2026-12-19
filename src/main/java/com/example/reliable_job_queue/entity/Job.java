@@ -10,7 +10,7 @@ import java.time.Instant;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.hibernate.type.SqlTypes;
 import org.hibernate.annotations.JdbcTypeCode;
 
@@ -43,6 +43,18 @@ public class Job {
     private Instant updatedAt;
 
     protected Job(){}
+
+    public Job(String jobType , JsonNode payload , int priority , Instant scheduledAt){
+        this.jobType = jobType;
+        this.payload = payload;
+        this.priority = priority;
+        this.scheduledAt = scheduledAt;
+        this.status = JobStatus.PENDING;
+        this.attemptCount = 0;
+        this.maxAttempts = 3;
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+    }
 
     public long getId() {
         return id;
