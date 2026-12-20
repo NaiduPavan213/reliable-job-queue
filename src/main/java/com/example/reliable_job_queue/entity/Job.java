@@ -95,4 +95,8 @@ public class Job {
     public Instant getUpdatedAt() {
         return updatedAt;
     }
+
+    public void setStatus(JobStatus status){
+        this.status = status;
+    }
 }
